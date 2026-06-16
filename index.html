@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classical Cipher Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">🛡</div>
+      <div>
+        <p class="small-title">SECURITY PORTAL</p>
+        <h1>CLASSICAL CIPHER LAB</h1>
+      </div>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleNav()">☰</button>
+
+    <nav class="navbar" id="navbar">
+      <button class="nav-btn active" data-page="home" onclick="showPage('home', this)">
+        INTRODUCTION
+      </button>
+
+      <button class="nav-btn" data-page="basics" onclick="showPage('basics', this)">
+        CIPHER BASICS
+      </button>
+
+      <button class="nav-btn" data-page="playground" onclick="showPage('playground', this)">
+        PLAYGROUND
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active-page">
+      <section class="hero">
+        <div class="hero-left">
+          <p class="label">EDUCATIONAL SANDBOX</p>
+
+          <h2>
+            FOUNDATIONS OF
+            <span>HISTORICAL CRYPTOGRAPHY</span>
+          </h2>
+
+          <p>
+            Learn how classical ciphers hide messages using substitution,
+            letter-pair rules, and matrix multiplication.
+          </p>
+
+          <div class="hero-actions">
+            <button onclick="showPageById('playground')" class="primary-btn">
+              ENTER PLAYGROUND
+            </button>
+
+            <button onclick="showPageById('basics')" class="secondary-btn">
+              LEARN BASICS
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-grid">
+        <div class="info-card" onclick="openCipher('mono')">
+          <div class="card-icon">A→Q</div>
+          <h3>MONOALPHABETIC CIPHER</h3>
+          <p>Each plaintext letter is replaced by another fixed letter.</p>
+        </div>
+
+        <div class="info-card" onclick="openCipher('playfair')">
+          <div class="card-icon">5×5</div>
+          <h3>PLAYFAIR CIPHER</h3>
+          <p>Encrypts pairs of letters using a 5×5 key square.</p>
+        </div>
+
+        <div class="info-card" onclick="openCipher('hill')">
+          <div class="card-icon">M×V</div>
+          <h3>HILL CIPHER</h3>
+          <p>Uses matrix multiplication and modulo 26 arithmetic.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- BASICS PAGE -->
+    <section id="basics" class="page">
+      <div class="doc-box">
+        <p class="label">DOCUMENTATION SECTION</p>
+
+        <h2>WHAT IS A CIPHER?</h2>
+
+        <p>
+          A cipher is an algorithm used to convert readable text,
+          called <b>plaintext</b>, into hidden text, called <b>ciphertext</b>.
+          The process is called <b>encryption</b>. Converting ciphertext back
+          into plaintext is called <b>decryption</b>.
+        </p>
+
+        <div class="pipeline">
+          Plaintext → Cipher Algorithm + Key → Ciphertext
+        </div>
+
+        <h2>BASIC TERMS</h2>
+
+        <div class="term-grid">
+          <div>
+            <h3>Plaintext</h3>
+            <p>The original readable message.</p>
+          </div>
+
+          <div>
+            <h3>Ciphertext</h3>
+            <p>The encrypted hidden message.</p>
+          </div>
+
+          <div>
+            <h3>Key</h3>
+            <p>A secret value used by the cipher to control the output.</p>
+          </div>
+        </div>
+
+        <h2>HOW THESE CIPHERS PERFORM</h2>
+
+        <h3>1. Monoalphabetic Cipher</h3>
+        <p>
+          A monoalphabetic cipher replaces each letter with another fixed letter.
+          For example, if A maps to Q, then every A becomes Q.
+        </p>
+
+        <pre class="code-box">Plain alphabet : ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Cipher alphabet: QWERTYUIOPASDFGHJKLZXCVBNM
+
+HELLO → ITSSG</pre>
+
+        <h3>2. Playfair Cipher</h3>
+        <p>
+          Playfair uses a 5×5 key square. The message is split into letter pairs.
+          I and J are usually combined.
+        </p>
+
+        <pre class="code-box">Key: MONARCHY
+
+M O N A R
+C H Y B D
+E F G I K
+L P Q S T
+U V W X Z
+
+HE → CF</pre>
+
+        <h3>3. Hill Cipher</h3>
+        <p>
+          Hill cipher converts letters into numbers, groups them into vectors,
+          and multiplies them by a matrix key using modulo 26.
+        </p>
+
+        <pre class="code-box">A = 0, B = 1, C = 2, ..., Z = 25
+
+Key Matrix:
+[ 3  3 ]
+[ 2  5 ]
+
+Plain pair: HI
+H = 7, I = 8
+
+Encrypted vector = Key Matrix × [7, 8] mod 26</pre>
+
+        <button onclick="showPageById('playground')" class="primary-btn">
+          LAUNCH PLAYGROUND
+        </button>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND PAGE -->
+    <section id="playground" class="page">
+
+      <div class="section-heading">
+        <div>
+          <p class="label">INTERACTIVE SANDBOX</p>
+          <h2>ENCRYPTION / DECRYPTION PLAYGROUND</h2>
+        </div>
+
+        <div class="status-pill" id="statusPill">READY</div>
+      </div>
+
+      <div class="cipher-select-box">
+        <button class="cipher-btn active-cipher" onclick="selectCipher('mono', this)">
+          MONOALPHABETIC
+        </button>
+
+        <button class="cipher-btn" onclick="selectCipher('playfair', this)">
+          PLAYFAIR
+        </button>
+
+        <button class="cipher-btn" onclick="selectCipher('hill', this)">
+          HILL
+        </button>
+      </div>
+
+      <div class="work-area">
+
+        <div class="input-panel">
+          <p id="cipherType" class="label">SUBSTITUTION</p>
+          <h2 id="cipherTitle">MONOALPHABETIC CIPHER</h2>
+
+          <p id="cipherDescription">
+            Replaces each plaintext letter with a fixed substitute letter.
+          </p>
+
+          <label>MODE</label>
+
+          <div class="mode-box">
+            <button id="encryptBtn" class="mode-btn active-mode" onclick="setMode('encrypt')">
+              ENCRYPT
+            </button>
+
+            <button id="decryptBtn" class="mode-btn" onclick="setMode('decrypt')">
+              DECRYPT
+            </button>
+          </div>
+
+          <input type="hidden" id="mode" value="encrypt">
+
+          <div class="label-row">
+            <label id="keyLabel">KEY</label>
+
+            <div class="mini-actions">
+              <button onclick="resetKey()">RESET</button>
+              <button onclick="generateSmartKey()">AUTO KEY</button>
+            </div>
+          </div>
+
+          <input id="keyInput" type="text" oninput="runCipher()" />
+
+          <small id="keyHelp"></small>
+
+          <div class="label-row">
+            <label>MESSAGE</label>
+
+            <div class="mini-actions">
+              <button onclick="loadSample()">SAMPLE</button>
+              <button onclick="clearMessage()">CLEAR</button>
+            </div>
+          </div>
+
+          <textarea id="messageInput" oninput="runCipher()">HELLO WORLD</textarea>
+        </div>
+
+        <div class="output-panel">
+          <div class="output-header">
+            <div>
+              <p class="label">LIVE RESULT</p>
+              <h2>RESULT OUTPUT</h2>
+            </div>
+
+            <div class="output-actions">
+              <button onclick="swapInputOutput()">USE AS INPUT</button>
+              <button onclick="copyOutput()">COPY</button>
+            </div>
+          </div>
+
+          <pre id="resultBox"></pre>
+
+          <div class="stats-mini">
+            <span id="letterCount">Letters: 0</span>
+            <span id="groupCount">Groups: 0</span>
+            <span id="outputCount">Output: 0</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="preview-grid">
+        <div class="key-preview">
+          <h2>KEY VISUALIZER</h2>
+          <div id="keyPreviewBox"></div>
+        </div>
+
+        <div class="trace-panel">
+          <h2>CRYPTOGRAPHIC TRACE</h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Input</th>
+                <th>Rule</th>
+                <th>Output</th>
+              </tr>
+            </thead>
+
+            <tbody id="traceTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
